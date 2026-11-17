@@ -7,6 +7,7 @@ import Ticket from './ticket.png'
 import NoImage from './no-image.svg'
 import logo from './logo.png'
 import url from './url-short.png'
+import coddion from './coddion.png'
 import azuga from './azuga.svg'
 import github from './github-mark-white.svg'
-export { Telehealth, Dashboard, TCS, KrushiSarathi, Editor, Ticket, NoImage, logo, url, github, azuga };
+export { Telehealth, Dashboard, TCS, KrushiSarathi, coddion, Editor, Ticket, NoImage, logo, url, github, azuga };

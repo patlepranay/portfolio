@@ -5,6 +5,7 @@ import {
   NoImage,
   TCS,
   Telehealth,
+  coddion,
   Ticket,
   url,
 } from "@/assets";
@@ -20,6 +21,14 @@ const about = {
 };
 
 const projects = [
+  {
+    title: "coddion",
+    description:
+      "A free daily developer trivia game: seven open-answer prompts, 25 seconds each, scored by how rare your answer is. A daily code and logic run in the spirit of Krillion, built with React, Vite and Supabase.",
+    tags: ["react", "vite", "supabase"],
+    image: coddion,
+    deploy_link: "https://coddion.online/",
+  },
   {
     title: "pg-stats-cli",
     description:

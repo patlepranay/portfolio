@@ -23,6 +23,7 @@ const FILES = [
   ["dashboard.png", 1280],
   ["ticket.png", 1280],
   ["url-short.png", 1280],
+  ["coddion.png", 1280],
   ["krushisarathi.png", 1280],
   ["editor.jpg", 1280],
   ["editor.png", 1280], // unused duplicate, optimised in case it's kept
