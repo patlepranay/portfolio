@@ -24,7 +24,7 @@ const projects = [
   {
     title: "coddion",
     description:
-      "A free daily developer trivia game: seven open-answer prompts, 25 seconds each, scored by how rare your answer is. A daily code and logic run in the spirit of Krillion, built with React, Vite and Supabase.",
+      "Developer trivia game where rarer correct answers score more points. Daily questions are generated and fact-checked by LLMs, running locally or through multiple cloud providers. Built with React, Vite and Supabase.",
     tags: ["react", "vite", "supabase"],
     image: coddion,
     deploy_link: "https://coddion.online/",
@@ -32,13 +32,29 @@ const projects = [
   {
     title: "pg-stats-cli",
     description:
-      "pg-stats-cli is a Node.js command-line tool for inspecting PostgreSQL health, surfacing actionable performance findings, and helping manage useful extensions. It provides a quick overview of the database's health and performance, making it easier for developers and database administrators to identify and address potential issues.",
+      "npm CLI that runs health checks on a PostgreSQL database and lists the problems by severity, with a suggested fix for each. Checks cache hit ratio, unused and duplicate indexes, seq-scan-heavy tables, bloat and vacuum health, locks and slow queries.",
     tags: ["npm", "nodejs", "postgresql", "cli"],
     image: NoImage,
     source_code_link: [
       "https://github.com/patlepranay/pg-stats-cli",
     ],
     deploy_link: "https://www.npmjs.com/package/pg-stats-cli",
+  },
+  {
+    title: "Ink-room",
+    description:
+      "Turns an iPad into a live drawing pad for any laptop without an account or cloud server. Strokes go device to device over local Wi-Fi for near-real-time sync. Devices pair with a 4-digit code.",
+    tags: ["typescript", "webrtc"],
+    image: NoImage,
+    deploy_link: "https://ink-room.netlify.app/",
+  },
+  {
+    title: "Excalidraw Plus",
+    description:
+      "Excalidraw on your own server, with boards saved to a database and grouped into board books a team can share.",
+    tags: ["nextjs", "postgresql", "docker"],
+    image: NoImage,
+    source_code_link: ["https://github.com/patlepranay/excalidraw-plus"],
   },
   {
     title: "Telehealth Consultation",
@@ -104,14 +120,7 @@ const projects = [
 ];
 
 const works = {
-  title: `Ever since my college days, I've immersed myself in development,
-          relishing hands-on experiences across various domains. The projects
-          below represent not only my completed works but also valuable learning
-          experiences. These endeavors have not only showcased my skills but
-          also served as stepping stones in my continuous journey of growth and
-          proficiency. I am enthusiastic about sharing these projects as they
-          reflect my passion for hands-on learning and the evolving nature of my
-          expertise.`,
+  title: `Selected things I've built and shipped, from developer tools to real-time apps.`,
 };
 
 const workExp = [
@@ -120,37 +129,36 @@ const workExp = [
     companyName: "Azuga Telematics, Bangalore-Remote",
     date: `Nov 24 to Present`,
     details: [
-      "Building telematics analytics platform using React and Django, delivering real-time insights and reporting capabilities for end users.",
-      "Unified Power BI dashboards and custom APIs into a single responsive web interface, centralizing data visualization and decision - making tools.",
-      "Designed and implemented a scalable AWS Step Functions and Lambda-based data pipeline, supporting automated ingestion and processing of data from multiple third - party telematics service providers(TSPs).",
-      "Optimized PostgreSQL for time-series data by introducing advanced indexing and partitioning strategies, resulting in up to 100x faster query performance and dramatically improved frontend load times.",
+      "Architected the real-time telematics analytics platform in React and Django, consolidating Power BI reports and custom APIs into a single responsive interface for fleet customers.",
+      "Designed an event-driven, serverless ingestion pipeline on AWS Step Functions and Lambda with idempotent processing, retries and dead-letter handling to reliably ingest data from multiple third-party telematics providers.",
+      "Scaled PostgreSQL for high-volume time-series data through partitioning, indexing strategy and query optimization, making critical queries up to 10x faster.",
+      "Built versioned REST APIs with caching, pagination and rate limiting to keep dashboards responsive under growing load.",
+      "Improved reliability and delivery with structured logging, monitoring and alerting on AWS CloudWatch, and automated CI/CD deployments.",
     ],
     icon: azuga,
   },
   {
     jobTitle: "System Engineer : Full Stack Developer",
     companyName: "Tata Consultancy Services, Pune",
-    date: `Jul 21 to Nov 24`,
+    date: `Jul 21 to Oct 24`,
     details: [
-      "In my capacity as a Full Stack Developer, I manage and develop frontend interfaces, backend processes, and database structures, ensuring that all components work harmoniously together for a fluid and efficient application experience.",
-      "Leading the backend engineering for a client project, tasks include designing database models and APIs to extrapolate essential information from raw data.",
-      "Effectively managed an 8-member team and oversaw stand-up calls, client interactions, code reviews, and project strategies.",
-      "Migrated legacy desktop applications into modern, responsive single-page applications using React hence enhancing user experience and improved accessibility.",
-      " Proficiently implemented REST APIs along with the integration of AWS cloud services and authentication middleware.",
-      " Enhanced system performance, leading to a 50% decrease in execution time. Additionally, played an active role in service deployment in Openshift with Jenkins CI/CD.",
-      "Developed a hybrid web/mobile application to implement offline capabilities, refined synchronization processes, and resolved complex scalability issues, resulting in the improvement of network efficiency and overall performance.",
+      "Led an 8-member engineering team, owning technical design, code reviews and release planning across frontend, backend and database layers.",
+      "Re-architected legacy desktop systems into React single-page applications backed by REST services, with reusable components shared across web and hybrid mobile apps.",
+      "Built scalable REST APIs in Node.js and .NET Core with asynchronous processing on AWS SQS and Lambda and file storage on S3.",
+      "Implemented token-based authentication and role-based access control to secure APIs and application features.",
+      "Improved critical workflows by 40-60% through query optimization, indexing and database tuning on SQL Server and PostgreSQL.",
     ],
     icon: TCS,
   },
 ];
 
-const lastUpdated = "08 Aug 2026";
+const lastUpdated = "15 Dec 2026";
 
 const techStack = {
-  languages: ["JavaScript", "C#", "Python", "Java"],
-  frameworks: ["React", "NextJS", "Express", "Node JS", ".NET Core", "Angular 9"],
-  technologies: ["AWS", "GCP", "Jenkins", "Docker", "Git", "Clerk", "Prisma"],
-  misc: ["MSSQL", "MongoDB", "PostgreSQL", "HTML5", "CSS", "ShadCN", "Tailwind CSS"],
+  languages: ["TypeScript", "JavaScript", "Python", "C#", "SQL"],
+  frameworks: ["React", "NextJS", "Express", "Node JS", "Django", ".NET Core"],
+  technologies: ["AWS", "Azure", "Docker", "Git", "Prisma"],
+  misc: ["PostgreSQL", "MSSQL", "MongoDB", "Redis", "HTML5", "CSS", "Tailwind CSS"],
 };
 
 const allTech = Object.values(techStack).flat();
@@ -164,7 +172,7 @@ const resumeUrl = "/Pranay_Patle_Resume.pdf";
 
 /* Public origin. Override with VITE_SITE_URL at build/deploy so the
    sitemap + canonical/OG URLs point at the real domain. */
-const SITE_URL = (import.meta.env?.VITE_SITE_URL || "https://pranaypatle.dev").replace(/\/$/, "");
+const SITE_URL = (import.meta.env?.VITE_SITE_URL || "https://www.pranayhpatle.online").replace(/\/$/, "");
 
 /* Absolute URL for social cards. logo.png is copied to public/ for a stable
    absolute URL. */
@@ -196,7 +204,7 @@ const seo = {
   },
   tech: {
     title: "Tech Stack · Pranay Patle",
-    desc: "Languages, frameworks and tools I use daily — JavaScript, React, NextJS, Node, AWS, GCP and more.",
+    desc: "Languages, frameworks and tools I use daily — TypeScript, React, NextJS, Node, Django, PostgreSQL, AWS and more.",
   },
   projects: {
     title: "Work · Pranay Patle — Projects",
