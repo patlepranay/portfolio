@@ -4,6 +4,8 @@ import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Seo } from "@/components/seo/Seo";
 import { workExp, headings } from "@/data/constants";
 import { Reveal } from "@/components/deck/reveal";
+import { AnimatePresence, motion } from "framer-motion";
+import { FxSplit } from "@/components/deck/fx";
 
 /* ------------------------------------------------------------------ */
 /*  Career Log — a single "current" experience card at a time.          */
@@ -94,10 +96,31 @@ const Experience = () => {
 
           />
 
+          <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`${idx}-${active.date}`}
+            initial={{
+              opacity: 0,
+              x: dir > 0 ? 90 : -90,
+              z: -140,
+              rotateY: dir > 0 ? 24 : -24,
+              scale: 0.9,
+            }}
+            animate={{ opacity: 1, x: 0, z: 0, rotateY: 0, scale: 1 }}
+            exit={{
+              opacity: 0,
+              x: dir > 0 ? -90 : 90,
+              z: -140,
+              rotateY: dir > 0 ? -24 : 24,
+              scale: 0.9,
+            }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformPerspective: 1200, transformOrigin: "50% 50%" }}
+            className="flex min-h-0 max-h-full flex-col"
+          >
+          <FxSplit>
           <div
-            key={`${idx}-${dir}-${active.date}`}
-            className={`glass-exp relative flex min-h-0 max-h-full flex-col overflow-hidden py-6 pl-6 pr-4 sm:py-8 sm:pl-10 sm:pr-6 ${dir > 0 ? "animate-exp-in-right" : "animate-exp-in-left"
-              }`}
+            className="glass-exp relative flex min-h-0 max-h-full flex-col overflow-hidden py-6 pl-6 pr-4 sm:py-8 sm:pl-10 sm:pr-6"
           >
             {/* accent hairline across the top edge */}
             <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent" />
@@ -185,6 +208,9 @@ const Experience = () => {
               </div>
             )}
           </div>
+          </FxSplit>
+          </motion.div>
+          </AnimatePresence>
 
           {/* side arrows — desktop only ("there is more") */}
           {total > 1 && (

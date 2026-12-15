@@ -28,6 +28,18 @@ export const useFxBase = () => useContext(FxBaseContext);
 /** Random per-character delay (ms) within the power window. */
 const charDelay = () => Math.random() * CHAR_WINDOW;
 
+/** Deterministic 3D pose each character flips to when the page powers down
+    (seeded, so re-renders don't reshuffle mid-transition). */
+const rand = (n) => {
+  const x = Math.sin(n * 127.1) * 43758.5453;
+  return x - Math.floor(x);
+};
+const charPose = (seed) => ({
+  "--rx": `${(rand(seed) * 170 - 85).toFixed(1)}deg`,
+  "--ry": `${(rand(seed + 1.3) * 240 - 120).toFixed(1)}deg`,
+  "--tz": `${(-40 - rand(seed + 2.7) * 80).toFixed(1)}px`,
+});
+
 /* Host elements we must not clone or reparent. `form` is safe to clone —
    React.cloneElement preserves a host element's ref — but inputs keep user
    content and controls, images/canvas are media, void elements carry no text. */
@@ -65,24 +77,44 @@ const makeRun = (text, block, run, keyBase) => {
     );
   }
   const out = [];
+  let word = [];
   let pos = 0;
+  const flushWord = () => {
+    if (!word.length) return;
+    // Inline-block chars would allow a mid-word line break; group each word
+    // in a nowrap inline-block so names and words stay on one line.
+    out.push(
+      React.createElement(
+        "span",
+        { key: `${keyBase}-w${out.length}`, className: "fx-word" },
+        word
+      )
+    );
+    word = [];
+  };
   for (let i = 0; i < chars.length; i++) {
     const ch = chars[i];
     if (WHITESPACE.test(ch)) {
+      flushWord();
       // keep real spaces so wrapping/spacing is unchanged
       out.push(" ");
     } else {
       const delay = charDelay(block, run, pos, chars.length).toFixed(1);
-      out.push(
+      word.push(
         React.createElement(
           "span",
-          { key: `${keyBase}-${i}`, className: "fx-char", style: { "--d": `${delay}ms` } },
+          {
+            key: `${keyBase}-${i}`,
+            className: "fx-char",
+            style: { "--d": `${delay}ms`, ...charPose((keyBase + 1) * 97 + i) },
+          },
           ch
         )
       );
       pos++;
     }
   }
+  flushWord();
   if (out.length === 0) return null;
   // Wrap the run in one inline span so a flex parent treats the whole run as
   // a single item (with normal inline spacing) instead of discarding spaces.

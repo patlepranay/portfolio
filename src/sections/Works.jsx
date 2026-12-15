@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import { Reveal } from "@/components/deck/reveal";
 import { FxSplit } from "@/components/deck/fx";
@@ -7,44 +7,13 @@ import { SectionHeading } from "@/components/layout/SectionHeading";
 import { Seo } from "@/components/seo/Seo";
 import { projects, works, headings } from "@/data/constants";
 
-/** Per-card smooth 3D tilt toward the cursor (no re-render churn). */
-const TiltCard = ({ children, className = "" }) => {
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(my, [0, 1], [9, -9]), {
-    stiffness: 200,
-    damping: 20,
-  });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-11, 11]), {
-    stiffness: 200,
-    damping: 20,
-  });
-
-  return (
-    <motion.div
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d", perspective: 900 }}
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width);
-        my.set((e.clientY - r.top) / r.height);
-      }}
-      onMouseLeave={() => {
-        mx.set(0.5);
-        my.set(0.5);
-      }}
-      className={className}
-    >
-      {children ? <FxSplit>{children}</FxSplit> : null}
-    </motion.div>
-  );
-};
-
 const ProjectCard = ({ item }) => {
   const hasTwoRepos = item.source_code_link?.length > 1;
   const links = item.source_code_link ?? [];
 
   return (
-    <TiltCard className="group font-body relative flex h-full">
+    <div className="group font-body relative flex h-full">
+      <FxSplit>
       <div className="glass-exp font-body flex w-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-2xl hover:shadow-primary/10">
         {/* image */}
         <div className="relative h-44 overflow-hidden border-b border-border/60 bg-muted/30">
@@ -112,7 +81,8 @@ const ProjectCard = ({ item }) => {
           </div>
         </div>
       </div>
-    </TiltCard>
+      </FxSplit>
+    </div>
   );
 };
 const Works = () => {
@@ -156,13 +126,14 @@ const Works = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={selectedProject.title}
-                initial={{ x: 60, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                exit={{ x: -60, opacity: 0 }}
+                initial={{ x: 90, z: -140, rotateY: 26, scale: 0.9, opacity: 0 }}
+                animate={{ x: 0, z: 0, rotateY: 0, scale: 1, opacity: 1 }}
+                exit={{ x: -90, z: -140, rotateY: -26, scale: 0.9, opacity: 0 }}
                 transition={{
                   duration: 0.45,
                   ease: [0.22, 1, 0.36, 1],
                 }}
+                style={{ transformPerspective: 1200, transformOrigin: "50% 50%" }}
               >
                 <ProjectCard item={selectedProject} />
               </motion.div>
@@ -183,7 +154,7 @@ const Works = () => {
                   onClick={() => setSelectedIndex(index)}
                   aria-label={`View ${project.title}`}
                   aria-pressed={isSelected}
-                  className="group relative shrink-0"
+                  className="group relative shrink-0 transition-transform active:scale-95"
                 >
                   <div
                     className={`

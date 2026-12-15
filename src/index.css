@@ -178,9 +178,20 @@ body {
 /*  icons and inputs don't linger after the letters die.                 */
 /* ------------------------------------------------------------------ */
 .fx-char {
+  display: inline-block;
   opacity: 1;
-  will-change: opacity;
-  transition: opacity 0.12s ease var(--d, 0ms);
+  transform-origin: 50% 50%;
+  transform: perspective(700px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1);
+  will-change: opacity, transform;
+  transition:
+    opacity 0.14s ease var(--d, 0ms),
+    transform 0.34s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d, 0ms);
+}
+
+/* Words stay atomic so inline-block characters never wrap mid-word. */
+.fx-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 /* Standalone whitespace between two split runs. Preserved as an element so
@@ -194,8 +205,22 @@ body {
   transition: opacity 0.22s ease 0s;
 }
 
+/* Characters flip away in 3D to their per-char random pose, then flip back. */
 .power-off .fx-char {
   opacity: 0;
+  transform: perspective(700px) rotateX(var(--rx, 90deg)) rotateY(var(--ry, 0deg))
+    translateZ(var(--tz, -60px)) scale(0.86);
+}
+
+/* Drop cap: split characters are inline-block, so ::first-letter no longer
+   reaches inside them — style the first word (a single letter here) instead. */
+.first-letter\:float-left > .fx-run > .fx-word:first-child {
+  float: left;
+  margin-right: 0.75rem;
+  font-family: "Syne", sans-serif;
+  font-size: 3.75rem;
+  line-height: 0.8;
+  color: hsl(var(--primary));
 }
 
 .power-off .fx-stage {
@@ -214,6 +239,8 @@ html.boot .fx-stage {
 
 html.boot .fx-char {
   opacity: 0;
+  transform: perspective(700px) rotateX(var(--rx, 90deg)) rotateY(var(--ry, 0deg))
+    translateZ(var(--tz, -60px)) scale(0.86);
 }
 
 /* Font roles: Syne = big display · Space Grotesk = body · Share Tech Mono = HUD */
@@ -392,42 +419,5 @@ canvas {
 /*  The active card is keyed + remounted on each index change, so this  */
 /*  entry animation makes "next / previous" read as a fresh screen.     */
 /* ------------------------------------------------------------------ */
-@keyframes exp-in-right {
-  from {
-    opacity: 0;
-    transform: translateX(28px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes exp-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(-28px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.animate-exp-in-right {
-  animation: exp-in-right 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.animate-exp-in-left {
-  animation: exp-in-left 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-
-  .animate-exp-in-right,
-  .animate-exp-in-left {
-    animation: none;
-  }
 }

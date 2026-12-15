@@ -3,7 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { PowerProvider } from "./components/deck/deck-context";
 import { Deck } from "./components/deck/Deck";
 import { Navbar } from "./components/layout/Navbar";
-import { DustField } from "./components/effects/DustField";
+import { Backdrop } from "./components/effects/Backdrop";
 import { ThemeChooser } from "./theme/ThemeChooser";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -35,7 +35,7 @@ const App = () => {
     <PowerProvider>
       <GATracker />
       <div className="relative h-dvh w-full overflow-hidden bg-background">
-        <DustField />
+        <Backdrop />
         <div className="relative z-10 h-full">
           <Routes>
             <Route element={<Deck />}>
