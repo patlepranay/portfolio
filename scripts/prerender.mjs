@@ -30,7 +30,7 @@ const ROUTES = [
   { path: "/contact", file: "contact.html" },
 ];
 
-const SITE_URL = (process.env.VITE_SITE_URL || "https://pranaypatle.dev").replace(/\/$/, "");
+const SITE_URL = (process.env.VITE_SITE_URL || "https://www.pranayhpatle.online").replace(/\/$/, "");
 const lastmod = new Date().toISOString().slice(0, 10);
 
 // Load the SSR bundle produced by `vite build --ssr`.

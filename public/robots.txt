@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pranaypatle.dev/sitemap.xml
+Sitemap: https://www.pranayhpatle.online/sitemap.xml
