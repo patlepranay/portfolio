@@ -9,6 +9,7 @@ import {
   Ticket,
   url,
   rickshawmitra,
+  inkroom,
 } from "@/assets";
 
 /* ================================================================== */
@@ -23,6 +24,14 @@ const about = {
 
 const projects = [
   {
+    title: "coddion",
+    description:
+      "Developer trivia game where rarer correct answers score more points. Daily questions are generated and fact-checked by LLMs, running locally or through multiple cloud providers. Built with React, Vite and Supabase.",
+    tags: ["react", "vite", "supabase"],
+    image: coddion,
+    deploy_link: "https://coddion.online/",
+  },
+  {
     title: "Rickshaw Mitra",
     description:
       "Shared auto-rickshaw booth management platform live in Pune as rickshawmitra.org (and its cab variant taximitra.org). Booths create trips, drivers accept and run them from an Android app with live location sharing, passengers track their ride by trip code, and booth admins manage drivers, approvals, fares and trip history. Built and maintained it for two years before handing it over to another maintainer. React + Capacitor client, Node.js, Express, MongoDB and Socket.IO backend.",
@@ -32,14 +41,6 @@ const projects = [
       "https://github.com/patlepranay/riksha-mitra-server",
     ],
     deploy_link: "https://rickshawmitra.org",
-  },
-  {
-    title: "coddion",
-    description:
-      "Developer trivia game where rarer correct answers score more points. Daily questions are generated and fact-checked by LLMs, running locally or through multiple cloud providers. Built with React, Vite and Supabase.",
-    tags: ["react", "vite", "supabase"],
-    image: coddion,
-    deploy_link: "https://coddion.online/",
   },
   {
     title: "pg-stats-cli",
@@ -57,7 +58,7 @@ const projects = [
     description:
       "Turns an iPad into a live drawing pad for any laptop without an account or cloud server. Strokes go device to device over local Wi-Fi for near-real-time sync. Devices pair with a 4-digit code.",
     tags: ["typescript", "webrtc"],
-    image: NoImage,
+    image: inkroom,
     deploy_link: "https://ink-room.netlify.app/",
   },
   {

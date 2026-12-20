@@ -11,4 +11,5 @@ import coddion from './coddion.png'
 import azuga from './azuga.svg'
 import github from './github-mark-white.svg'
 import rickshawmitra from './rickshawmitra.png'
-export { Telehealth, Dashboard, TCS, KrushiSarathi, coddion, Editor, Ticket, NoImage, logo, url, github, azuga, rickshawmitra };
+import inkroom from './ink-room.png'
+export { Telehealth, Dashboard, TCS, KrushiSarathi, coddion, Editor, Ticket, NoImage, logo, url, github, azuga, rickshawmitra, inkroom };

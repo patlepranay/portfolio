@@ -143,7 +143,7 @@ const Works = () => {
 
         {/* Bottom — Project Gallery */}
         <div className="mt-10 border-t border-border/50 pt-6">
-          <div className="flex gap-3 overflow-x-auto px-1 py-2 sm:justify-center">
+          <div className="flex flex-wrap justify-center gap-3 px-1 py-2">
             {projects.map((project, index) => {
               const isSelected = selectedIndex === index;
 
