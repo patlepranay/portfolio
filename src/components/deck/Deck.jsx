@@ -93,14 +93,13 @@ export const Deck = () => {
       <div
         ref={frameRef}
         className="deck-frame fx-stage no-scrollbar"
-        style={{ touchAction: "pan-x" }}
       >
         <Outlet />
       </div>
 
       {/* Reveal remaining content within a full section. */}
       {power && (
-        <div className="pointer-events-none absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-2 sm:right-5">
+        <div className="pointer-events-none absolute right-3 top-1/2 z-20 hidden -translate-y-1/2 flex-col gap-2 sm:right-5 sm:flex">
           {canUp && (
             <button
               type="button"
