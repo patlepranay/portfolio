@@ -8,6 +8,7 @@ import {
   coddion,
   Ticket,
   url,
+  rickshawmitra,
 } from "@/assets";
 
 /* ================================================================== */
@@ -21,6 +22,17 @@ const about = {
 };
 
 const projects = [
+  {
+    title: "Rickshaw Mitra",
+    description:
+      "Shared auto-rickshaw booth management platform live in Pune as rickshawmitra.org (and its cab variant taximitra.org). Booths create trips, drivers accept and run them from an Android app with live location sharing, passengers track their ride by trip code, and booth admins manage drivers, approvals, fares and trip history. Built and maintained it for two years before handing it over to another maintainer. React + Capacitor client, Node.js, Express, MongoDB and Socket.IO backend.",
+    tags: ["react", "capacitor", "nodejs", "express", "mongodb", "socket.io"],
+    image: rickshawmitra,
+    source_code_link: [
+      "https://github.com/patlepranay/riksha-mitra-server",
+    ],
+    deploy_link: "https://rickshawmitra.org",
+  },
   {
     title: "coddion",
     description:
@@ -152,7 +164,7 @@ const workExp = [
   },
 ];
 
-const lastUpdated = "15 Dec 2026";
+const lastUpdated = "20 Dec 2026";
 
 const techStack = {
   languages: ["TypeScript", "JavaScript", "Python", "C#", "SQL"],
