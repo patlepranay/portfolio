@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 /* ------------------------------------------------------------------ */
 /*  Three.js dust field (replaces the old canvas-2D one).               */
-/*   - three layers of drifting, twinkling additive specks in depth,    */
-/*   - a fading 3D dust trail that follows the pointer.                 */
+/*   - three layers of drifting, twinkling additive specks in depth.    */
 /*  Colours follow the active palette; honours prefers-reduced-motion.  */
 /*  Client-only mount so the SSR prerender stays plain HTML.            */
 /* ------------------------------------------------------------------ */
@@ -81,70 +80,6 @@ const Dust = ({ palette, pointer, reduced }) => {
   );
 };
 
-const PointerDust = ({ palette, reduced }) => {
-  const mesh = useRef();
-  const { viewport } = useThree();
-  const items = useRef([]);
-  const queue = useRef([]);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const COUNT = 36;
-
-  useEffect(() => {
-    if (reduced) return;
-    const onMove = (e) => {
-      queue.current.push({
-        x: (e.clientX / window.innerWidth - 0.5) * viewport.width,
-        y: -(e.clientY / window.innerHeight - 0.5) * viewport.height,
-      });
-      if (queue.current.length > 30) queue.current.shift();
-    };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
-  }, [reduced, viewport.width, viewport.height]);
-
-  useFrame((_, delta) => {
-    const m = mesh.current;
-    if (!m) return;
-    const dt = Math.min(delta, 0.05);
-    while (queue.current.length && items.current.length < COUNT) {
-      const p = queue.current.shift();
-      items.current.push({ x: p.x, y: p.y, life: 1, r: Math.random() * 0.04 + 0.035 });
-    }
-    for (let i = items.current.length - 1; i >= 0; i--) {
-      const it = items.current[i];
-      it.life -= dt * 1.6;
-      it.r += dt * 0.16;
-      if (it.life <= 0) items.current.splice(i, 1);
-    }
-    for (let i = 0; i < COUNT; i++) {
-      const it = items.current[i];
-      if (it) {
-        dummy.position.set(it.x, it.y, 1.5);
-        dummy.scale.setScalar(it.r * (0.35 + it.life));
-      } else {
-        dummy.position.set(0, 0, -100);
-        dummy.scale.setScalar(0);
-      }
-      dummy.updateMatrix();
-      m.setMatrixAt(i, dummy.matrix);
-    }
-    m.instanceMatrix.needsUpdate = true;
-  });
-
-  return (
-    <instancedMesh ref={mesh} args={[null, null, COUNT]} frustumCulled={false}>
-      <sphereGeometry args={[1, 8, 8]} />
-      <meshBasicMaterial
-        color={palette.primary}
-        transparent
-        opacity={0.45}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-      />
-    </instancedMesh>
-  );
-};
-
 export const Backdrop = () => {
   const [mounted, setMounted] = useState(false);
   const [palette, setPalette] = useState(null);
@@ -181,7 +116,6 @@ export const Backdrop = () => {
         camera={{ position: [0, 0, 9], fov: 50 }}
       >
         <Dust palette={palette} pointer={pointer} reduced={reduced.current} />
-        <PointerDust palette={palette} reduced={reduced.current} />
       </Canvas>
     </div>
   );
