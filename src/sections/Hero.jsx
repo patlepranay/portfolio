@@ -88,7 +88,7 @@ const Hero = () => {
           <Reveal
             as="h1"
             index={1}
-            className="font-display font-extrabold uppercase leading-[0.82] tracking-[-0.02em] text-foreground text-[clamp(3.4rem,14.5vw,12.5rem)]"
+            className="font-display font-extrabold uppercase leading-[0.82] tracking-[-0.02em] text-foreground text-[clamp(2.5rem,12vw,12.5rem)]"
           >
             {firstName}
             <br />

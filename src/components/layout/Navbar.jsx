@@ -26,12 +26,12 @@ export const Navbar = () => {
             e.preventDefault();
             go("/");
           }}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-foreground/30 font-display text-xs font-extrabold uppercase text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground sm:h-9 sm:w-9"
+          className="hidden h-8 w-8 shrink-0 sm:grid place-items-center rounded-full border border-foreground/30 font-display text-xs font-extrabold uppercase text-foreground transition-colors hover:border-accent hover:bg-accent hover:text-accent-foreground sm:h-9 sm:w-9"
         >
           PP
         </a>
 
-        <div className="flex items-center gap-0.5 overflow-x-auto no-scrollbar">
+        <div className="flex items-center overflow-x-auto no-scrollbar sm:gap-0.5">
           {navItems.map((l) => {
             const isActive = pathname === l.path;
             return (
@@ -44,7 +44,7 @@ export const Navbar = () => {
                   e.preventDefault();
                   go(l.path);
                 }}
-                className={`shrink-0 rounded-full px-2.5 py-1.5 font-hud text-[11px] uppercase tracking-widest transition-colors sm:px-3.5 sm:text-xs ${
+                className={`shrink-0 rounded-full px-1.5 py-1.5 font-hud text-[10px] uppercase tracking-normal transition-colors min-[400px]:px-2 min-[400px]:text-[11px] sm:px-3.5 sm:tracking-widest sm:text-xs ${
                   isActive
                     ? "bg-accent text-accent-foreground"
                     : "text-muted-foreground hover:text-foreground"

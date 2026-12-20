@@ -89,7 +89,7 @@ const Experience = () => {
           eyebrow={headings.experience.eyebrow}
           title={headings.experience.title}
         />
-        <Reveal className="relative flex min-h-0 flex-1 flex-col justify-center sm:mt-8">
+        <Reveal className="relative flex min-h-0 flex-1 flex-col justify-center">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -inset-x-10 -top-8 bottom-0"

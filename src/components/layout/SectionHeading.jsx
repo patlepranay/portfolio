@@ -25,7 +25,7 @@ export const SectionHeading = ({
   return (
     <Reveal
       index={revealIndex}
-      className={`flex flex-col ${alignCls} `}
+      className={`mb-8 flex flex-col ${alignCls}`}
     >
       <div className="mb-4 flex items-center gap-3 font-hud text-xs uppercase tracking-[0.3em] text-foreground sm:text-sm">
         {index && (
