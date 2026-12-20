@@ -12,4 +12,5 @@ import azuga from './azuga.svg'
 import github from './github-mark-white.svg'
 import rickshawmitra from './rickshawmitra.png'
 import inkroom from './ink-room.png'
-export { Telehealth, Dashboard, TCS, KrushiSarathi, coddion, Editor, Ticket, NoImage, logo, url, github, azuga, rickshawmitra, inkroom };
+import pgstatscli from './pg-stats-cli.png'
+export { Telehealth, Dashboard, TCS, KrushiSarathi, coddion, Editor, Ticket, NoImage, logo, url, github, azuga, rickshawmitra, inkroom, pgstatscli };

@@ -10,6 +10,7 @@ import {
   url,
   rickshawmitra,
   inkroom,
+  pgstatscli,
 } from "@/assets";
 
 /* ================================================================== */
@@ -47,7 +48,7 @@ const projects = [
     description:
       "npm CLI that runs health checks on a PostgreSQL database and lists the problems by severity, with a suggested fix for each. Checks cache hit ratio, unused and duplicate indexes, seq-scan-heavy tables, bloat and vacuum health, locks and slow queries.",
     tags: ["npm", "nodejs", "postgresql", "cli"],
-    image: NoImage,
+    image: pgstatscli,
     source_code_link: [
       "https://github.com/patlepranay/pg-stats-cli",
     ],
