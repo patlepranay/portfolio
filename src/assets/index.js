@@ -10,4 +10,5 @@ import url from './url-short.png'
 import coddion from './coddion.png'
 import azuga from './azuga.svg'
 import github from './github-mark-white.svg'
-export { Telehealth, Dashboard, TCS, KrushiSarathi, coddion, Editor, Ticket, NoImage, logo, url, github, azuga };
+import rickshawmitra from './rickshawmitra.png'
+export { Telehealth, Dashboard, TCS, KrushiSarathi, coddion, Editor, Ticket, NoImage, logo, url, github, azuga, rickshawmitra };
